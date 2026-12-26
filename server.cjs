@@ -1,7 +1,6 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
-const {WebSocketServer} = require('ws');
 const files = {'/':['dist/index.html','text/html'],'/index.html':['dist/index.html','text/html']};
 files['/portfolio.html']=['dist/portfolio.html','text/html'];
 files['/vault.html']=['dist/vault.html','text/html'];
@@ -58,82 +57,7 @@ const server=http.createServer((req,res)=>{
   }
   fs.createReadStream(path.join(__dirname,file[0])).on('error',()=>res.destroy()).pipe(res);
 });
-const hub=new WebSocketServer({server,path:'/harbor',maxPayload:512});
-const palette=['#f98b3e','#248bff','#ee397f','#19cc91','#aa62ff','#fed340'];
-function paintTaken(client,hex){
-  return [...hub.clients].some(p=>p!==client&&p.island&&Math.floor(p.slot/6)===Math.floor(client.slot/6)
-    &&(p.paint||palette[p.slot%6])===hex);
-}
-let next=0;
-// One timeline for every island room. Time is measured in server seconds.
-const skies=['Clear','Breezy','Rain','Snow'];
-const interval=()=>45+Math.random()*55;
-let sky={previous:'Clear',mode:'Clear',since:0},nextSky=interval();
-function climate(echo){
-  const now=performance.now()/1000;
-  while(now>=nextSky){
-    const choices=skies.filter(mode=>mode!==sky.mode);
-    sky={previous:sky.mode,mode:choices[Math.floor(Math.random()*choices.length)],since:nextSky};
-    nextSky+=interval();
-  }
-  return {now,...sky,echo};
-}
-hub.on('connection',(client, request)=>{
-  client.id=++next;
-  const query=new URLSearchParams(request.url.split('?')[1]);
-  client.island=query.get('island')==='1';
-  if(client.island){
-    const occupied=new Set([...hub.clients].filter(p=>p.island).map(p=>p.slot));
-    // Reconnecting drivers retain their paint. If taken, use the next room.
-    const preferred=query.get('paint');
-    const returning=preferred!==null && /^[0-5]$/.test(preferred);
-    client.slot=returning?Number(preferred):0;
-    const saved=query.get('body');
-    if(/^#[a-f0-9]{6}$/.test(saved))client.paint=saved;
-    while(occupied.has(client.slot)||paintTaken(client,client.paint||palette[client.slot%6])){
-      if(!returning&&client.paint&&!occupied.has(client.slot))client.paint=undefined;
-      else client.slot+=returning?6:1;
-    }
-    client.send(JSON.stringify({slot:client.slot,body:client.paint||null,climate:climate()}));
-  }
-  client.sendIdentity = request.url === '/harbor?traffic=1';
-  client.on('error',()=>client.terminate());
-  client.on('message',raw=>{
-    try {
-      const values = JSON.parse(raw);
-      if(client.island&&Number.isFinite(values?.sync)){
-        client.send(JSON.stringify({climate:climate(values.sync)}));
-        return;
-      }
-      if(client.island&&typeof values?.paint==='string'&&/^#[a-f0-9]{6}$/.test(values.paint)){
-        if(paintTaken(client,values.paint))client.send(JSON.stringify({paintConflict:true,body:client.paint||null}));
-        else client.paint=values.paint;
-        return;
-      }
-      if (!Array.isArray(values) || values.length !== 7) return;
-      if (!values.every(n => Number.isFinite(n) && Math.abs(n)<10000)) return;
-      client.pose = [client.id,...values];
-      if(client.island) client.pose.push(client.slot);
-      if(client.paint)client.pose.push(client.paint);
-      client.lastPose = Date.now();
-    } catch {}
-  });
-});
-let announcedSky=sky;
-setInterval(() => {
-  const now = Date.now();
-  const before=announcedSky;
-  const update=climate();
-  announcedSky=sky;
-  const live = [...hub.clients].filter(c => c.readyState === 1);
-  const active = live.filter(c => c.pose && now - c.lastPose < 2500);
-  for (const client of live) {
-    if (client.bufferedAmount >= 65536) continue;
-    if(client.island&&sky!==before)client.send(JSON.stringify({climate:update}));
-    const peers = active.filter(p => p !== client && p.island===client.island && (!client.island || Math.floor(client.slot/6)===Math.floor(p.slot/6))).map(p => p.pose);
-    client.send(JSON.stringify(client.sendIdentity ? {id:client.id, peers} : peers));
-  }
-},100);
+require('./server/harbor.cjs')(server);
 server.listen(Number(process.env.PORT)||4188,'0.0.0.0');
 
 
