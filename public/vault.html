@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Certificate vault · Likith Kumar B M</title>
+<link rel="icon" href="/tide-station.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#123c3f;background:#f6f2e7;font:16px/1.5 system-ui,sans-serif}
+header{background:radial-gradient(ellipse at 92% 115%,#296e69,transparent 58%),#103739;color:#fffaec}
+.wrap{width:min(1140px,91%);margin:auto}
+nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding:22px 0;border-bottom:1px solid #ffffff30;font-size:14px}
+a,button{color:inherit;cursor:pointer;font:inherit;text-decoration:none}
+button{background:none;border:0;padding:0}
+a:hover{text-decoration:underline}
+nav a:first-child{display:flex;align-items:center;gap:10px;font-weight:700}
+nav img{width:34px}
+.intro{padding:42px 0 46px}
+small{font:bold 12px/1.5 monospace;letter-spacing:.11em;text-transform:uppercase}
+header small,dialog small{color:#ffc084}
+h1,h2{font:normal clamp(40px,6vw,78px)/1.06 Georgia,serif;letter-spacing:-.04em;margin:10px 0 0}
+h1 em{color:#ffb872}
+.intro span{font-size:15px;color:#c3ded4}
+.filters{margin:28px 0 22px}
+.filters div{display:flex;gap:6px;flex-wrap:wrap}
+.filters button,dialog button,dialog a{padding:9px 16px;border-radius:50px;border:1px solid #14484c40;font-size:14px;font-weight:600}
+.filters button[aria-pressed=true],.filters button:hover{color:white;background:#164e4b}
+input{padding:11px 16px;border-radius:30px;border:1px solid #14484c44;background:#fffdf7;min-width:220px;font:inherit;font-size:14px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:22px;padding-bottom:52px}
+.card{background:#fffdf7;border-radius:19px;border:1px solid #164e4b24;text-align:left;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s}
+.card:hover{box-shadow:0 10px 26px #0d48431c}
+.preview{display:grid;place-items:center;background:#d9e8de;width:100%;height:226px;padding:24px}
+.card:nth-child(3n+2) .preview{background:#ebdcc3}
+.card:nth-child(3n) .preview{background:#d9e5eb}
+.preview img{max-width:100%;max-height:178px;box-shadow:0 5px 13px #163b4033}
+.info{padding:18px 21px 21px;width:100%}
+.info small{color:#87613b}
+.info strong{display:block;font:600 19px/1.23 system-ui;margin:8px 0}
+.info span{font-size:14px;color:#496563}
+.info b{float:right}
+footer{padding:22px 0;border-top:1px solid #14484c44}
+dialog{color:#f8f3e5;background:#103739;border:none;width:min(1120px,97vw);max-width:97vw;border-radius:20px;padding:20px}
+dialog::backdrop{background:#051c20de}
+body:has(dialog[open]){overflow:hidden}
+dialog h2{font-size:clamp(22px,3vw,32px);letter-spacing:-.02em;margin:4px 0}
+dialog .row:first-child{flex-wrap:nowrap}
+dialog button,dialog a{border-color:#ffffff50;white-space:nowrap}
+dialog a{background:#ffc084;color:#143b3a}
+dialog button:hover{background:#ffffff1c}
+#paper{height: min(65dvh,760px);overflow:auto;margin:16px 0;background:#092c30;border-radius:12px}
+#paper img{width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in}
+#paper.zoom img{width:max(170%,1100px);height:auto;cursor:zoom-out}
+:focus-visible{outline:3px solid #ed932d;outline-offset:2px}
+@media(max-width:600px){.intro{padding:24px 0}nav{font-size:12px}input{width:100%}.filters button,dialog button,dialog a{padding:8px 11px;font-size:13px}dialog{padding:12px}dialog .row{gap:4px}#paper{height:54dvh}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav><a href="/"><img src="/tide-station.svg" alt="">Tide Station</a><a href="/portfolio.html#honors">Recruiter mode ↗</a></nav>
+<div class="intro row"><div><small>Signal House &nbsp; / &nbsp; Likith Kumar B M</small><h1>Certificate <em>vault</em></h1></div><span id="count" aria-live="polite"></span></div>
+</div></header>
+<main class="wrap">
+<div class="filters row"><div role="group" aria-label="Credential categories"></div><input type="search" placeholder="Search title or issuer" aria-label="Search certificates"></div>
+<div id="grid"></div>
+<footer><a href="/">← Explore the island</a><a href="#top">Back to top ↑</a></footer>
+</main>
+<dialog aria-labelledby="title">
+<div class="row"><div><small id="meta"></small><h2 id="title"></h2></div><button id="close" aria-label="Close viewer">×</button></div>
+<div id="paper" tabindex="0"><img alt=""></div>
+<div class="row"><button id="prev" aria-label="Previous certificate">←</button><button id="zoom">Zoom in</button><a id="source" target="_blank" rel="noopener">Open PDF ↗</a><button id="next" aria-label="Next certificate">→</button></div>
+</dialog>
+<script>
+const catalog=[
+ ['Awards','ICETech 2026 · Second place','CHRIST · Engineers’ Day Project Exhibition'],
+ ['Awards','Ohm-azing Build-a-thon · Second place','EETA · CHRIST'],
+ ['Training','Build your own generative AI model','NxtWave · 2024'],
+ ['Participation','CICADA · 24-hour hackathon','Atria Institute of Technology · 2025'],
+ ['Participation','Cybernetics hackathon','St Joseph’s University · 2025'],
+ ['Training','Introduction to Internet of Things · Elite','NPTEL · IIT Kharagpur · 2025'],
+ ['Participation','Ohm-azing Build-a-thon','EETA · CHRIST'],
+ ['Participation','Electriq-Quiz Championship','EETA · CHRIST'],
+ ['Participation','EY Techathon 6.0 · Round 1','EY · Unstop'],
+ ['Participation','Gameathon 8.0','Jyothy Institute of Technology'],
+ ['Participation','Anveshan · Round 1','IEEE Bangalore Section SAC · 2025'],
+ ['Training','Stream identification for flood hazard assessment','Terra Matrix Engineering Consultant · 2026'],
+ ['Training','Renewable energy internship','Mahatma Gandhi Institute of Rural Energy & Development · 2026'],
+ ['Service','Magnovite organizing committee','CHRIST · 2026'],
+ ['Participation','Tech Veda hackathon','SSMRV College · 2026']
+].map(([type,name,issuer],i)=>({type,name,issuer,id:String(i+1).padStart(2,'0')}))
+const collections={electrical:['13','02','08','07'],software:['03','04','09','10','15'],embedded:['06','02','05']}
+const track=new URLSearchParams(location.search).get('track')
+const records=Object.hasOwn(collections,track)?collections[track].map(id=>catalog.find(item=>item.id===id)):catalog
+if(window!==window.parent){
+ document.querySelector('nav').remove()
+ document.querySelector('footer').remove()
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!dialog.open)window.parent.postMessage('return-to-tour',location.origin)
+ })
+}
+const $=s=>document.querySelector(s), dialog=$('dialog'),input=$('input')
+let category='All',list=[],index=0
+function render(){
+ list=records.filter(r=>(category==='All'||r.type===category)&&[r.type,r.name,r.issuer].join(' ').toLowerCase().includes(input.value.trim().toLowerCase()))
+ $('#count').textContent=list.length+' of '+records.length+' credentials'
+ document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===category)))
+ $('#grid').replaceChildren()
+ if(!list.length)$('#grid').textContent='No matches. Try another title or category.'
+ list.forEach((r,i)=>{
+  const b=document.createElement('button')
+  b.className='card'
+  b.innerHTML='<span class="preview"><img loading="lazy" alt="" src="/credentials/'+r.id+'-small.webp"></span><span class="info"><b>↗</b><small>'+r.id+' / '+r.type+'</small><strong>'+r.name+'</strong><span>'+r.issuer+'</span></span>'
+  b.onclick=()=>inspect(i)
+  $('#grid').append(b)
+ })
+}
+function zoom(active){
+ $('#paper').classList.toggle('zoom',active)
+ $('#zoom').textContent=active?'Fit page':'Zoom in'
+ $('#paper').scrollTo(0,0)
+}
+function inspect(i){
+ index=(i+list.length)%list.length
+ const r=list[index]
+ $('#title').textContent=r.name
+ $('#meta').textContent=r.id+' / '+r.issuer
+ $('#paper img').src='/credentials/'+r.id+'.webp'
+ $('#paper img').alt=r.name+' · '+r.issuer
+ $('#source').href='/credentials/'+r.id+'.pdf'
+ zoom(false)
+ if(!dialog.open)dialog.showModal()
+}
+for(const name of ['All',...new Set(records.map(r=>r.type))]){
+ const b=document.createElement('button')
+ b.textContent=name
+ b.onclick=()=>{category=name;render()}
+ $('.filters div').append(b)
+}
+input.oninput=render
+$('#prev').onclick=()=>inspect(index-1)
+$('#next').onclick=()=>inspect(index+1)
+$('#close').onclick=()=>dialog.close()
+$('#paper img').onclick=$('#zoom').onclick=()=>zoom(!$('#paper').classList.contains('zoom'))
+dialog.onkeydown=e=>{
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+  e.preventDefault()
+  inspect(index+(e.key==='ArrowRight'?1:-1))
+ }
+}
+render()
+</script>
+</body></html>

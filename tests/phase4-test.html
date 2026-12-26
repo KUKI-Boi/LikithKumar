@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#153f40">
+  <title>Tide Station · Island</title>
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <div id="island"></div>
+
+  <div id="loading" role="status">Preparing the island…</div>
+  <div class="brand">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#ff784a" stroke="none" d="M20 3 30 10H10ZM16 15h8l4 16H12Z"/><path d="M10 10h20M12 17h16M15 10v7m10-7v7m-10 1L12 30m13-12 3 12M3 29q4 3 8 0t8 0 8 0 9 0M6 35q3 2 7 0t7 0 7 0 7 0M4 12l4 1m24 0 4-1M20 3v2"/></svg>
+    Tide Station
+  </div>
+  <button id="settings" aria-expanded="false" aria-label="Island settings" aria-controls="debug" title="Island settings">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h3m4 0h9M4 12h10m4 0h2M4 18h5m4 0h7"/><circle cx="9" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="11" cy="18" r="2"/></svg>
+  </button>
+  <aside id="debug" hidden><header><output></output></header></aside>
+  <nav aria-label="Viewpoints">
+    <button data-view="bridge" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12q10-9 20 0M2 16q10-9 20 0M5 7v11m14-11v11m-9-10v4m4-4v4M2 20q2-2 5-1t5 0 5 0 5 0"/></svg>
+      Bridge
+    </button>
+    <button data-view="harbor" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3v11H3L11 3Zm3 3 6 8h-6ZM2 17h20l-3 4H5Z"/></svg>
+      Harbor
+    </button>
+    <button data-view="island" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2Zm6-2v15m8-12v15"/></svg>
+      Island
+    </button>
+  </nav>
+  <footer>
+    <div id="stick" aria-label="Drag to drive"><span></span></div>
+
+    <button id="camera" aria-pressed="false">Free orbit</button>
+  </footer>
+  <script type="module" src="/tests/phase4-browser.js"></script>
+</body>
+</html>

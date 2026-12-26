@@ -1,0 +1,43 @@
+{
+  "name": "personal-portfolio-v3",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.cjs",
+  "scripts": {
+    "compress": "node scripts/compress-assets.mjs",
+    "start": "npm run build && node server.cjs",
+    "dev": "vite",
+    "test": "node --test tests/island.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build",
+    "preview": "vite preview",
+    "prebuild": "node scripts/profile.mjs",
+    "predev": "node scripts/profile.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.12.0",
+    "cannon-es": "^0.20.0",
+    "howler": "^2.2.4",
+    "stats-gl": "^2.4.2",
+    "three": "^0.170.0",
+    "tweakpane": "^4.0.5",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@gltf-transform/cli": "^4.5.1",
+    "@tweakpane/core": "^2.0.5",
+    "@types/howler": "^2.2.13",
+    "@types/node": "^24.13.3",
+    "@types/three": "^0.170.0",
+    "pdfkit": "^0.21.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
+}

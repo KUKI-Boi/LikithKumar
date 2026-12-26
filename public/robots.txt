@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://likith-kumar-b-m.vercel.app/sitemap.xml

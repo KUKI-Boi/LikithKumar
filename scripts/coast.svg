@@ -1,0 +1,41 @@
+<svg viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#8bd4ce"/><stop offset="1" stop-color="#157878"/></linearGradient>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ff9a57"/><stop offset="1" stop-color="#ffdb89"/></linearGradient>
+<g id="fir"><path fill="#563d32" d="M-4 0v-54h8V0"/><path fill="#297767" d="M0-119L-22-68H-15L-32-38H-21L-39-12H37L20-38H31L14-68H21Z"/><path fill="#125353" d="M0-119V-12H37L20-38H31L14-68H21Z"/></g>
+<g id="gull" fill="none" stroke="#164346" stroke-linecap="round" stroke-width="3.6"><path d="M-19-6Q-5-6 0 4Q7-7 21-5"/></g>
+<g id="boat"><path fill="#23444a" d="M-21 0H24L14 8H-13Z"/><path fill="#fff9de" d="M-17-4L1-42V-4Z"/><path fill="#e87145" d="M5-32L20-4H5Z"/></g>
+</defs>
+<circle fill="url(#sun)" cx="409" cy="222" r="169"/>
+<path fill="#fff9e8" d="M56 180h282q-5-14-54-14-20-32-55-18-38-66-90 2-50-1-52 17zM510 123h198q-10-11-30-10-22-48-64-17-42-12-56 16z"/>
+<use href="#gull" transform="translate(180 84) rotate(-11)"/><use href="#gull" transform="translate(230 63) scale(.65)"/><use href="#gull" transform="translate(264 103) scale(.49)"/>
+<path fill="#99c5b7" d="M0 336l127-45 46 4 123-64 79 18 87-34 120 58 138-71v177H0Z"/>
+<path fill="#68aaa1" d="M0 350l136-22 117-45 86 17 90-24 79 27 212-58v112Z"/>
+<path fill="url(#sea)" d="M0 342H720V560H0Z"/>
+<g fill="none" stroke="#fff5cd" stroke-linecap="round" opacity=".8"><path stroke-width="4" d="M155 362h87m-12 12h73m-95 29h-82m165 42h-90m-60 38h120m-66 25h-37m136 9h80m-34-36h100m-85 56h164"/><path stroke-width="2" d="M35 349h207m-30 47h46m-67 30h-74m147 38h-74m90 31h35m-54 36h-82"/></g>
+<use href="#boat" transform="translate(184 393) scale(.85)"/><use href="#boat" transform="translate(86 450) scale(1.4)"/>
+<path fill="#d5f4dd" d="M199 388L391 319 720 350V560H538L394 487 317 465 256 416Z"/>
+<path fill="#284b50" d="M207 383L347 307 720 320V560H575L410 482 326 458 265 409Z"/>
+<path fill="#966856" d="M207 383L261 326 375 306 720 307V512L606 540 526 486 416 467 326 458 265 409Z"/>
+<path fill="#db9160" d="M207 383L261 326 257 397ZM265 409L304 329 339 359 326 458ZM370 423L403 376 429 465 400 451ZM473 466L524 392 558 451 526 486Z"/>
+<path fill="#644850" d="M326 458L339 359 375 367 370 423ZM429 465L450 380 524 392 473 466ZM526 486L602 398 606 540Z"/>
+<path fill="#719858" d="M214 359L271 311 431 277 553 294 720 259V438L613 421 521 435 385 367 320 371Z"/>
+<path fill="#b6c661" d="M214 359L271 311 431 277 553 294 720 278 570 390 396 354 316 359Z"/>
+<use href="#fir" transform="translate(320 322) scale(.78)"/><use href="#fir" transform="translate(359 318) scale(1.12)"/>
+<use href="#fir" transform="translate(600 315) scale(1.37)"/><use href="#fir" transform="translate(654 311) scale(1.05)"/>
+<path fill="#ffe2a1" d="M434 318q-43 31 68 30t192 69l-38 17q-59-71-169-69t-62-49Z"/>
+<g transform="translate(444 320)">
+<ellipse rx="77" ry="13" fill="#497956"/>
+<path fill="#fff5dc" d="M-49 0L-29-194H29L49 0Z"/>
+<path fill="#dc4934" d="M-44-46L-39-88H39L44-46ZM-34-135L-30-175H30L34-135Z"/>
+<path fill="#482e4938" d="M5 0L4-194H29L49 0Z"/>
+<path fill="#173c47" d="M-10 0v-27a10 10 0 0 1 20 0V0ZM-5-122h10v20H-5ZM-53-202H53V-191H-53ZM-35-202V-253H35V-202ZM-47-253L0-280 47-253Z"/>
+<path stroke="#173c47" stroke-width="4" fill="none" d="M0-273V-299M-50-200v-21H50v21M-42-191l14 18M42-191l-14 18"/>
+<path fill="#ffce63" d="M-28-246h13v35h-13ZM15-246h13v35H15Z"/><path fill="#fff6bd" d="M-9-246H9v35H-9Z"/>
+<path fill="#db4936" d="M2-298l33 7-33 8Z"/>
+</g>
+<path fill="#ffe5b2" d="M495 335v-55l25-21 25 21v55Z"/><path fill="#b27451" d="M545 280h61v55h-61Z"/><path fill="#ad392b" d="M484 286l36-38h63l33 38h-76l-20-25-24 25Z"/><path fill="#223e48" d="M511 335v-29h17v29Zm47-35h14v17h-14Zm23 0h14v17h-14Z"/>
+<use href="#fir" transform="translate(685 405) scale(1.93)"/><use href="#fir" transform="translate(614 434) scale(1.38)"/><use href="#fir" transform="translate(697 495) scale(1.18)"/>
+<path fill="#245c53" d="M720 416L593 430 511 499 436 517 398 560H720Z"/><path fill="#19454a" d="M720 468L608 490 514 559H720Z"/>
+<use href="#fir" transform="translate(541 513) scale(.77)"/>
+</svg>

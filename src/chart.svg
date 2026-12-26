@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 880" preserveAspectRatio="none">
+<defs>
+<path id="coast" d="M-60 250 Q100 270 100 180T230 115C310 115 335 20 365 10S505 -20 490 -90L-60 -90Z"/>
+<g id="bank" fill="none" stroke="#539a96">
+<use href="#coast" transform="scale(1)" opacity="0.5"/><use href="#coast" transform="scale(1.063)" opacity="0.46699999999999997"/><use href="#coast" transform="scale(1.126)" opacity="0.434"/><use href="#coast" transform="scale(1.189)" opacity="0.401"/><use href="#coast" transform="scale(1.252)" opacity="0.368"/><use href="#coast" transform="scale(1.315)" opacity="0.33499999999999996"/><use href="#coast" transform="scale(1.3780000000000001)" opacity="0.302"/><use href="#coast" transform="scale(1.441)" opacity="0.269"/><use href="#coast" transform="scale(1.504)" opacity="0.236"/><use href="#coast" transform="scale(1.567)" opacity="0.20299999999999996"/><use href="#coast" transform="scale(1.63)" opacity="0.16999999999999998"/><use href="#coast" transform="scale(1.693)" opacity="0.137"/><use href="#coast" transform="scale(1.756)" opacity="0.10399999999999998"/><use href="#coast" transform="scale(1.819)" opacity="0.07099999999999995"/>
+<use href="#coast" fill="#eef0d7"/><use href="#coast" transform="scale(.92)" fill="#bdcfac" stroke="#abbf9a"/>
+<use href="#coast" transform="scale(.75)" fill="#99bd9b" stroke="none"/>
+</g></defs>
+<use href="#bank" transform="translate(1440 0) scale(-1.05 1)"/>
+<use href="#bank" transform="translate(0 880) scale(.98 -.87)"/>
+<use href="#bank" transform="translate(1440 880) scale(-.69 -.48)"/>
+<path d="M-50 438C180 465 220 211 396 295S353 539 264 460S245 360 690 450S1070 750 1210 480T1500 347" fill="none" stroke="#287e83" stroke-width="2" stroke-dasharray="7 8" opacity=".6"/>
+<g fill="#ef7341" stroke="#fff8da" stroke-width="4"><circle cx="396" cy="295" r="8"/><circle cx="1210" cy="480" r="8"/></g>
+</svg>

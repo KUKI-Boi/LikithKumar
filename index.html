@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#153f40">
+  <!-- island-metadata -->
+  <link rel="stylesheet" href="/src/intro.css">
+</head>
+<body class="gated">
+  <div id="island"></div>
+
+  <div id="loading" aria-label="Start portfolio">
+    <div class="station"><svg viewBox="0 0 40 40"><path fill="#ff8846" stroke="none" d="M20 3 30 10H10ZM16 15h8l4 16H12Z"/><path d="M10 10h20M12 17h16M15 10v7m10-7v7m-10 1L12 30m13-12 3 12M3 29q4 3 8 0t8 0 8 0 7 0M6 35q3 2 7 0t7 0 7 0 7 0"/></svg>Tide Station</div>
+    <div class="north" aria-hidden="true">N<svg viewBox="-50 -50 100 100"><circle r="33"/><circle r="39" stroke-dasharray="1 5"/><path d="M-48 0H48M0 -48V48"/><path fill="#ff7432" d="M0 -45L9 0H-9Z"/><path fill="#164950" d="M0 45L9 0H-9Z"/></svg></div>
+    <div class="beacon" aria-hidden="true"><i></i><b></b></div>
+    <span class="boot" role="status">Charting the island</span>
+    <button id="start" disabled aria-label="Click to start"><span>Enter island <svg viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></span></button>
+    <a class="recruit" href="/portfolio.html">Recruiter mode ↗</a>
+    <button id="startAudio" aria-label="Sound: ON"><svg viewBox="0 0 36 30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10H10L18 4V26L10 20H3Z"/><path class="waves" d="M23 10Q28 15 23 20M28 6Q37 15 28 24"/><path class="mute" d="M23 10L32 20M32 10L23 20"/></svg></button>
+  </div>
+  <div hidden id="lost" role="alert">Graphics connection lost. Waiting for WebGL to recover… <button onclick="location.reload()">Reload</button></div>
+  <div class="brand">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#ff784a" stroke="none" d="M20 3 30 10H10ZM16 15h8l4 16H12Z"/><path d="M10 10h20M12 17h16M15 10v7m10-7v7m-10 1L12 30m13-12 3 12M3 29q4 3 8 0t8 0 8 0 9 0M6 35q3 2 7 0t7 0 7 0 7 0M4 12l4 1m24 0 4-1M20 3v2"/></svg>
+    Tide Station
+  </div>
+  <button id="settings" aria-expanded="false" aria-label="Island settings" aria-controls="debug" title="Island settings">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h3m4 0h9M4 12h10m4 0h2M4 18h5m4 0h7"/><circle cx="9" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="11" cy="18" r="2"/></svg>
+  </button>
+  <aside id="debug" hidden><header><output></output></header></aside>
+  <nav aria-label="Viewpoints">
+    <button data-view="bridge" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12q10-9 20 0M2 16q10-9 20 0M5 7v11m14-11v11m-9-10v4m4-4v4M2 20q2-2 5-1t5 0 5 0 5 0"/></svg>
+      Bridge
+    </button>
+    <button data-view="harbor" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3v11H3L11 3Zm3 3 6 8h-6ZM2 17h20l-3 4H5Z"/></svg>
+      Harbor
+    </button>
+    <button data-view="island" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2Zm6-2v15m8-12v15"/></svg>
+      Island
+    </button>
+  </nav>
+  <footer>
+    <div id="stick" aria-label="Drag to drive"><span></span></div>
+
+    <button id="camera" aria-pressed="false">Free orbit</button>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

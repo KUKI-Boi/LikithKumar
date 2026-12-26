@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore Tide Station, the interactive portfolio of Alex Vale, a creative developer working with 3D, sound, and the web.">
+  <meta name="theme-color" content="#9dd9d4">
+  <title>Alex Vale · Tide Station</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="license" href="/sources/Game/license.md">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <canvas tabindex="-1" aria-label="3D coastal harbor"></canvas>
+  <main id="harbor">
+    <header>
+      <div class="identity">
+        <h1>Alex Vale<span aria-hidden="true">✳</span></h1>
+        <small>Creative developer</small>
+      </div>
+      <div class="tools">
+        <nav aria-label="Portfolio">
+          <button data-page="about">About</button>
+          <button data-page="projects">Projects</button>
+          <button data-page="contact">Contact <span aria-hidden="true">↗</span></button>
+        </nav>
+        <button id="sound" class="round" aria-label="Sound" aria-pressed="false" title="Enable sound">
+          <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </button>
+      </div>
+    </header>
+    <button id="prompt" hidden><kbd>E</kbd> <span></span> ↗</button>
+    <div id="notice" role="status"></div>
+    <div class="pad">
+      <div>
+        <button data-drive="left" aria-label="Turn left">←</button>
+        <button data-drive="right" aria-label="Turn right">→</button>
+        <button data-drive="recover" aria-label="Recover pickup">↻</button>
+      </div>
+      <div>
+        <button data-drive="brake">Stop</button>
+        <button data-drive="reverse" aria-label="Reverse">↓</button>
+        <button data-drive="forward" aria-label="Accelerate">↑</button>
+      </div>
+    </div>
+    <footer>
+      <div class="dock">
+        <button id="map" title="Harbor map (M)">Map</button>
+        <button id="inspect" data-pickup>View pickup</button>
+        <button id="log" data-page="logbook">Field log</button>
+      </div>
+      <div class="status">
+        <span id="online">Connecting</span>
+        <button class="round" data-page="help" title="Driving controls" aria-label="Driving controls">?</button>
+      </div>
+    </footer>
+    <button class="guide" data-page="help"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Drive <kbd>R</kbd> Recover</button>
+  </main>
+  <section id="atlas" aria-label="Harbor map">
+    <div class="bar"><h2>Tide Station</h2><button id="leave-map">Back to harbor</button></div>
+    <nav id="destinations" aria-label="Travel to a station"></nav>
+    <p>Select a stop to move the pickup</p>
+  </section>
+  <dialog aria-labelledby="about-title">
+    <div class="sheet">
+      <div class="sheet-top">
+        <small id="location">Tide Station</small>
+        <button id="close" class="round" aria-label="Close">×</button>
+      </div>
+      <article id="about" hidden>
+        <h2 id="about-title">Hi, I’m Alex.</h2>
+        <p>I’m a creative developer. I build interactive maps, sound experiments, and small worlds that run in a browser.</p>
+        <p>On weekends, I sketch the boats and buildings along the waterfront. A few of those sketches turned into Tide Station.</p>
+        <h3>Experience</h3>
+        <dl>
+          <dt>2024 – Now</dt><dd>Independent developer</dd>
+          <dt>2021 – 2024</dt><dd>Frontend developer · Bay Studio</dd>
+        </dl>
+        <h3>Tools</h3>
+        <p>JavaScript, Three.js, Web Audio, Blender</p>
+      </article>
+      <article id="projects" hidden>
+        <h2 id="projects-title">Selected work</h2>
+        <details open>
+          <summary>Tide Station</summary>
+          <p>A driveable portfolio set on a coastal causeway. I modeled the pickup from six reference views and connected its suspension to a real-time physics simulation.</p>
+          <button class="primary" data-pickup>Inspect the pickup ↗</button>
+        </details>
+        <details>
+          <summary>Soundings</summary>
+          <p>An interactive map of a tidal inlet. Dragging the tide line reveals the sandbars that disappear at high water. I built the terrain and map controls in WebGL.</p>
+        </details>
+        <details>
+          <summary>Drift Radio</summary>
+          <p>A generative radio player that turns wind direction into stereo movement and wave height into rhythm. I designed the instrument and wrote the synthesis engine in Web Audio.</p>
+        </details>
+      </article>
+      <article id="contact" hidden>
+        <h2 id="contact-title">Get in touch</h2>
+        <p>Have a project in mind? Tell me what you’re making and when you’d like to launch.</p>
+        <a id="email" href="mailto:hello@example.com">hello@example.com</a>
+        <button class="primary" id="copy">Copy email</button>
+      </article>
+      <article id="logbook" hidden>
+        <h2 id="logbook-title">Field log <span id="progress"></span></h2>
+        <ul id="badges"></ul>
+      </article>
+      <article id="help" hidden>
+        <h2 id="help-title">Drive the harbor</h2>
+        <p>Park near a landmark and open its portfolio section to collect a stamp in your field log.</p>
+        <dl>
+          <dt>WASD / arrows</dt><dd>Drive and steer</dd>
+          <dt>Space / Shift</dt><dd>Brake / Boost</dd>
+          <dt>E</dt><dd>Visit the nearest stop</dd>
+          <dt>M</dt><dd>Open the map</dd>
+          <dt>L</dt><dd>Toggle sound</dd>
+          <dt>R</dt><dd>Recover pickup</dd>
+          <dt>Scroll</dt><dd>Zoom in or out</dd>
+          <dt>Esc</dt><dd>Return to harbor</dd>
+        </dl>
+        <details>
+          <summary>Gamepad</summary>
+          <p>Drive with the triggers and steer with the left stick. A visits a stop, B returns, X brakes, Y recovers, and the right bumper boosts.</p>
+        </details>
+        <button id="recover" class="primary">Recover pickup</button>
+      </article>
+    </div>
+  </dialog>
+  <section id="inspection" aria-label="Pickup inspection">
+    <div class="bar"><small>Drag to rotate</small><button id="return">Back to harbor</button></div>
+    <nav id="views" aria-label="Pickup views"></nav>
+  </section>
+  <script type="importmap">{"imports":{"three":"/three.module.js","cannon-es":"/cannon-es.js"}}</script>
+  <script type="module" src="/harbor.js"></script>
+</body>
+</html>
