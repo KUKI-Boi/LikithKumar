@@ -110,7 +110,7 @@ export class Multiplayer{
     const connect=()=>{
       const preference=custom?'&body='+encodeURIComponent(custom):''
       socket=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/harbor?island=1'+(slot===undefined?'':'&paint='+slot)+preference)
-      const timeout=setTimeout(()=>{assign(0,false);socket.close()},4500)
+      const timeout=setTimeout(()=>{assign(0,false);socket.close()},20000)
       const sync=()=>{
         if(socket.readyState===1)socket.send(JSON.stringify({sync:performance.now()/1000}))
       }
